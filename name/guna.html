@@ -1,0 +1,181 @@
+Log in
+Sign up for free
+create a simple form to collect the name,gender,address,email id and phone number from the user and user javascript to validate each field before submitting the form give an html code
+
+Here is a simple HTML registration form with JavaScript validation for collecting the following details:
+
+Name
+
+Gender
+
+Address
+
+Email ID
+
+Phone Number
+
+The JavaScript validates every field before allowing the form to be submitted.
+
+Complete HTML code
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        #message {
+            text-align: center;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>User Registration Form</h2>
+
+    <form id="registrationForm"
+          onsubmit="return validateForm()">
+
+        <label>Name:</label>
+        <input type="text" id="name"
+               placeholder="Enter your name">
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+
+        <label>Address:</label>
+        <textarea id="address"
+                  placeholder="Enter your address"></textarea>
+
+        <label>Email ID:</label>
+        <input type="text" id="email"
+               placeholder="Enter your email">
+
+        <label>Phone Number:</label>
+        <input type="text" id="phone"
+               placeholder="Enter 10 digit phone number">
+
+        <button type="submit">Submit</button>
+
+        <p id="message"></p>
+
+    </form>
+</div>
+
+<script>
+
+function validateForm() {
+
+    // Get field values
+    let name = document.getElementById("name").value.trim();
+    let address = document.getElementById("address").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+
+    // Validate Name
+    if (name === "") {
+        alert("Please enter your name");
+        return false;
+    }
+
+    if (!/^[A-Za-z ]+$/.test(name)) {
+        alert("Name should contain only letters");
+        return false;
+    }
+
+    // Validate Gender
+    let gender = document.querySelector(
+        'input[name="gender"]:checked'
+    );
+
+    if (gender === null) {
+        alert("Please select your gender");
+        return false;
+    }
+
+    // Validate Address
+    if (address === "") {
+        alert("Please enter your address");
+        return false;
+    }
+
+    // Validate Email
+    let emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address");
+        return false;
+    }
+
+    // Validate Phone Number
+    let phonePattern = /^[0-9]{10}$/;
+
+    if (!phonePattern.test(phone)) {
+        alert("Phone number must contain exactly 10 digits");
+        return false;
+    }
+
+    // All validations passed
+    alert("Registration Successful!");
+
+    document.getElementById("message").innerHTML =
+        "Form submitted successfully!";
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
